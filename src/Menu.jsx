@@ -9,10 +9,22 @@ export default function Menu() {
         setOrders([...orders, dish])
     }
 
+    const deleteLastOrder = () => {
+        setOrders(orders.slice(0, -1))
+    }
+
+    const deleteAllOrder = () => {
+        setOrders([])
+    }
+
     return (
         <>
-            {dish.map((dish, index) => (
-                <button key={index} onClick={() => addToOrder(dish)}>{dish}</button>))}
+            <div style={{ marginBottom: '10px' }}>
+                {dish.map((dish, index) => (
+                    <button key={index} onClick={() => addToOrder(dish)}>{dish}</button>))}
+            </div>
+            <button onClick={deleteLastOrder}>Delete Last Item</button>
+            <button onClick={deleteAllOrder}>Delete All</button>
         </>
     )
 }
